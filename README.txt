@@ -1,52 +1,41 @@
-SPAREPARTS 2.0 – Privater Prototyp
-TASKI Ultimaxx 360 / Griff (Handle), Edition 2026
+SPAREPARTS 2.0 — Offline-PWA (erste Testversion)
 
-START
-1. ZIP entpacken; alle Dateien im gleichen Ordner belassen.
-2. Auf Windows im entpackten Ordner eine Eingabeaufforderung öffnen:
-   py -m http.server 8000
-   (Python muss installiert sein.) Dann im Browser öffnen:
-   http://localhost:8000/index.html
-3. Für Installation auf dem iPhone muss dieselbe PWA einmalig über einen
-   privaten HTTPS-Webserver erreichbar sein. Keine öffentliche Veröffentlichung
-   ohne entsprechende Rechte. In Safari öffnen, auf „Teilen“ und „Zum
-   Home-Bildschirm“ tippen. Vor dem Offline-Test warten, bis oben „Offline
-   bereit“ erscheint. Danach ist die bereits zwischengespeicherte Baugruppe
-   ohne Netz verfügbar, solange iOS die Browserdaten nicht löscht.
-4. Zum schnellen Desktop-Test kann die separat gelieferte HTML-Datei auch
-   ohne Server geöffnet werden. iOS-Dateivorschau ist kein vollwertiger Browser;
-   die Einzeldatei ersetzt keine iOS-PWA-Installation.
+ENTHALTEN
+- Eigene dunkle Oberfläche mit den sieben gewünschten Kategorien.
+- Fiktive Testmaschine (keine Herstellerdaten).
+- Lokaler Import von ZIP-Maschinenpaketen des SpareParts Chrome-Exporters 0.4.
+- Interaktive SVG- und Raster-Hotspots, Zoom, Liste und Artikel-Auswahl.
+- Eigenständige WebGL2-3D-Darstellung, Drehen, Zoomen, Auswahl, Ausblenden/Zurücksetzen.
+- Merkliste, PDF-Datei, Kopieren und Sicherung für Merkliste/Artikelnummern.
+- Lokaler Bearbeitungsmodus (Bestätigung mit ÄNDERN, 10 Minuten; kein Login/Passwort).
+  Originalnummern und Originalverknüpfungen bleiben gespeichert.
 
-BEDIENUNG
-- Zeichnung: Zweifingerzoom, Verschieben bei Zoom, + / − und Einpassen.
-- Artikelnummer antippen oder in der Liste auswählen. Alle zugehörigen
-  Markierungen werden orange hervorgehoben.
-- Suche nach Artikelnummer oder Bezeichnung.
-- Merkliste: hinzufügen, entfernen, Mengen einstellen und Liste kopieren.
-  Die Merkliste wird lokal im Browser gespeichert, nicht synchronisiert.
-- Keine Bestellungen, keine Preise, keine 3D-Modelle, kein Onlinezugriff.
+INSTALLATION
+1. ZIP entpacken; alle Dateien aus dem Ordner SpareParts_2.0 in ein neues GitHub-Repository
+   auf die oberste Ebene hochladen. KEINE Original-Katalogdaten hochladen.
+2. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+3. GitHub zeigt den Link nach dem Bereitstellen in Settings > Pages an.
+4. iPhone: URL in Safari öffnen > Teilen > Zum Home-Bildschirm.
+   Android: URL in Chrome öffnen > Menü > App installieren / Zum Startbildschirm hinzufügen.
+5. App einmal vollständig online laden; auf „Offline bereit“ warten.
+6. Verwaltung öffnen, Testmaschine ausprobieren oder nach vorliegender Freigabe ein
+   Maschinen-ZIP lokal auswählen. Das ZIP wird NICHT auf GitHub oder andere Server geladen.
+7. Flugmodus aktivieren und App erneut öffnen, um Offline-Funktion zu testen.
 
-QUELLEN UND ABGLEICH
-Die Zeichnung ist die Original-SVG aus dem mitgelieferten Webarchiv.
-23 Artikel aus XML wurden gegen die zweite PDF-Seite abgeglichen.
-27 Beschriftungen in der SVG, davon 23 unterschiedliche Artikelnummern:
-4122641 viermal, 4062760 zweimal, alle anderen einmal.
-Alle Markierungen sind eindeutig auf vorhandene Artikelnummern abgebildet.
-Die beiden weiteren Webarchive bestätigen Maschinen-/Baugruppenstruktur.
-Nur geometrische SVG-Elemente und Artikelinformationen wurden übernommen.
-Originalscripts, Links, Tokens, Archiv-HTML, Profil-/Sitzungsdaten und
-Quanos-Ressourcen-URLs sind nicht Teil des Pakets. Die PWA lädt keine
-externen Daten, Schriften oder Bibliotheken.
+IMPORT
+Die erlaubten Maschinenpakete werden vollständig lokal in IndexedDB gespeichert.
+Zum erneuten Import derselben Maschine die Ersatzabfrage bestätigen. Neue Maschinen
+können jederzeit hinzugefügt und in die gewählte Kategorie einsortiert werden.
+Eine Sicherung enthält nur Änderungen und Merkliste, keine Modelle/Zeichnungen.
+Original-ZIP-Dateien aufheben. Speicher kann je nach Browser/OS gelöscht werden.
+Import funktioniert je Gerät getrennt; keine automatische Cloud-Synchronisierung.
 
-PRÜFUNG
-- Statisch: XML/PDF/SVG-Abgleich vollständig; JS-Syntax und Manifest geprüft;
-  keine enthaltenen ursprünglichen Server-URLs oder tokenhaltigen Links.
-- Simulierte Tests: Initialisierung, Treffer, Mehrfachmarkierungen,
-  Merkliste, Suchfilter, Zoomlogik und Service-Worker-Cache.
-- Ein echter Browser- und iPhone-Test steht aus: Der lokale Chromium-
-  Browser ließ sich in der Entwicklungsumgebung nicht starten.
-  Insbesondere Pinch-Zoom, Safari-Installation und Offline-Start auf
-  iOS müssen noch praktisch überprüft werden.
-
-Keine Original-App. Nur für den privaten Test mit den bereitgestellten
-Katalogdaten, ohne öffentliche Bereitstellung.
+STATUS / EINSCHRÄNKUNGEN
+Erster eigenständiger PWA-Prototyp; die echte Quanos-Datei wird hier nicht gebündelt,
+weil keine Firmenfreigabe vorliegt. Vor Verwendung der Originaldaten die erforderliche
+Freigabe einholen. Die fiktive Testmaschine ist nur ein Funktionsbeispiel.
+WebGL2 nötig; falls 3D nicht unterstützt wird, 2D verwenden. Mehrere Medien je Baugruppe:
+aktuell wird jeweils die erste SVG/3D-Datei bevorzugt. Unklare Modellpuffer werden nicht geraten.
+Bei komplexen Modellen können Mobilgeräte an Speicher-/Leistungsgrenzen stoßen.
+Keine echte App-Store-App; keine Bestellung oder Live-Serververbindung. 
+Die Bedienung muss noch auf iOS und Android mit realen Geräten geprüft werden.
